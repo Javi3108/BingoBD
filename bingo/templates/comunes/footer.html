@@ -1,0 +1,70 @@
+{% load static %}
+<footer class="footer-bingouleam pt-5 pb-4">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center footer-brand mb-3">
+          <div class="brand-mark me-2">
+            <i class="fas fa-dice-d20"></i>
+          </div>
+          Bingo<span style="color: var(--color-primario);">ULEAM</span>
+        </div>
+        <p class="mb-3" style="max-width: 320px;">
+          Plataforma cooperativa de bingo en vivo: gestión de socios, ahorros, préstamos y
+          partidas en tiempo real, todo en un solo lugar.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <h6 class="text-white fw-bold mb-3">Navegación</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="{% url 'inicio' %}"><i class="fas fa-chevron-right me-1 small"></i> Inicio</a></li>
+          <li><a href="{% url 'bingo' %}"><i class="fas fa-chevron-right me-1 small"></i> Bingos</a></li>
+          {% if user.is_authenticated %}
+          <li><a href="{% url 'mis_cartones' %}"><i class="fas fa-chevron-right me-1 small"></i> Mis Cartones</a></li>
+          <li><a href="{% url 'venta_cartones' %}"><i class="fas fa-chevron-right me-1 small"></i> Comprar Cartones</a></li>
+          {% else %}
+          <li><a href="{% url 'login' %}"><i class="fas fa-chevron-right me-1 small"></i> Ingresar</a></li>
+          <li><a href="{% url 'seleccion_registro' %}"><i class="fas fa-chevron-right me-1 small"></i> Registrarme</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="text-white fw-bold mb-3">Cuenta</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          {% if user.is_authenticated %}
+          <li><a href="{% url 'perfil' %}"><i class="fas fa-chevron-right me-1 small"></i> Mi Perfil</a></li>
+          {% if user.is_staff %}
+          <li><a href="{% url 'dashboard' %}"><i class="fas fa-chevron-right me-1 small"></i> Panel de Administración</a></li>
+          {% endif %}
+          {% endif %}
+          <li><a href="#"><i class="fas fa-chevron-right me-1 small"></i> Preguntas Frecuentes</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-1 small"></i> Términos y Condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="text-white fw-bold mb-3">Contacto</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><i class="fas fa-envelope me-2"></i>contacto@bingouleam.ec</li>
+          <li><i class="fas fa-phone me-2"></i>+593 99 000 0000</li>
+          <li><i class="fas fa-location-dot me-2"></i>Manta, Manabí, Ecuador</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 footer-bottom">
+      <span>&copy; {% now "Y" %} BingoULEAM. Todos los derechos reservados.</span>
+      <span>Hecho con <i class="fas fa-heart" style="color: var(--color-primario);"></i> para la comunidad ULEAM</span>
+    </div>
+  </div>
+</footer>

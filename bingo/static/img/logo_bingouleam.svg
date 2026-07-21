@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80">
+  <defs>
+    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="10" width="60" height="60" rx="14" fill="url(#mark)"/>
+  <text x="30" y="52" font-family="'Sora', Arial, sans-serif" font-weight="800" font-size="30" fill="#0b1e3d" text-anchor="middle">B</text>
+  <text x="74" y="50" font-family="'Sora', Arial, sans-serif" font-weight="800" font-size="34" fill="#0b1e3d">
+    Bingo<tspan fill="#06b6d4">ULEAM</tspan>
+  </text>
+</svg>

@@ -1,0 +1,252 @@
+/* =========================================
+ ADMIN CSS - BINGOULEAM
+ Recolorea el admin nativo de Django con la
+ paleta azul oscuro + cian y añade mejoras
+ visuales modernas sin tocar la lógica.
+ ========================================= */
+
+:root {
+  --primary: #0b1e3d;
+  --primary-fg: #ffffff;
+  --accent: #06b6d4;
+
+  --header-color: #67e8f9;
+  --header-branding-color: #67e8f9;
+  --header-bg: #0b1e3d;
+  --header-link-color: #ffffff;
+
+  --breadcrumbs-fg: #bfe9f2;
+  --breadcrumbs-link-fg: #ffffff;
+  --breadcrumbs-bg: #10294f;
+
+  --link-fg: #0891b2;
+  --link-hover-color: #06b6d4;
+  --link-selected-fg: #0891b2;
+
+  --hairline-color: #e2e8f0;
+  --border-color: #dde8ef;
+
+  --button-fg: #ffffff;
+  --button-bg: #06b6d4;
+  --button-hover-bg: #0891b2;
+  --default-button-bg: #0b1e3d;
+  --default-button-hover-bg: #10294f;
+  --close-button-bg: #64748b;
+  --close-button-hover-bg: #475569;
+  --delete-button-bg: #dc2626;
+  --delete-button-hover-bg: #b91c1c;
+  --object-tools-bg: #0891b2;
+  --object-tools-hover-bg: #06b6d4;
+
+  --selected-bg: #eaf3f7;
+  --selected-row: #eaf9fd;
+
+  --font-family-primary: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+ CABECERA / MARCA
+ ========================================= */
+#header {
+  background: linear-gradient(90deg, #0b1e3d 0%, #10294f 100%);
+  box-shadow: 0 2px 12px rgba(11, 30, 61, 0.25);
+  padding: 12px 40px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #fff !important;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.admin-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  color: #0b1e3d;
+  font-size: 15px;
+  box-shadow: 0 3px 8px rgba(6, 182, 212, 0.35);
+}
+
+.admin-brand-text strong { color: #22d3ee; font-weight: 800; }
+
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+  color: #ffffff;
+}
+
+#user-tools {
+  font-weight: 500;
+}
+#user-tools a {
+  border-bottom: none !important;
+  transition: color 0.2s ease;
+}
+#user-tools a:hover {
+  color: #22d3ee !important;
+}
+
+/* =========================================
+ BREADCRUMBS
+ ========================================= */
+div.breadcrumbs {
+  background: #10294f;
+  color: #bfe9f2;
+  font-weight: 500;
+  padding: 10px 40px;
+}
+div.breadcrumbs a {
+  color: #ffffff;
+}
+
+/* =========================================
+ MÓDULOS / TARJETAS DEL ÍNDICE
+ ========================================= */
+.module {
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(11, 30, 61, 0.08);
+  border: 1px solid var(--border-color);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.module:hover {
+  box-shadow: 0 10px 22px rgba(11, 30, 61, 0.14);
+}
+
+.module h2, .module caption, .inline-group h2 {
+  background: linear-gradient(90deg, #0b1e3d 0%, #0891b2 100%) !important;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 10px 14px;
+}
+
+#content-main .module table {
+  border-radius: 0 0 12px 12px;
+}
+
+#content-main .module td, #content-main .module th {
+  transition: background-color 0.15s ease;
+}
+
+.dashboard .module table td a {
+  font-weight: 500;
+}
+
+/* =========================================
+ BOTONES
+ ========================================= */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  border-radius: 9px !important;
+  font-weight: 600;
+  transition: transform 0.15s ease, filter 0.2s ease, background-color 0.2s ease;
+  text-transform: none;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.default {
+  background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+}
+
+.object-tools a.addlink {
+  border-radius: 20px !important;
+  font-weight: 600;
+}
+
+/* =========================================
+ TABLAS DE LISTADO (changelist)
+ ========================================= */
+#changelist table thead th {
+  background: #0b1e3d;
+}
+#changelist table thead th a:link, #changelist table thead th a:visited {
+  color: #e7f1f8 !important;
+}
+#changelist-filter {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(11, 30, 61, 0.06);
+}
+#changelist-filter h2 {
+  background: #0b1e3d;
+  border-radius: 12px 12px 0 0;
+  font-family: 'Sora', sans-serif;
+}
+
+/* Fila resaltada al pasar el mouse */
+#changelist table tbody tr:hover {
+  background-color: var(--selected-bg);
+}
+
+/* =========================================
+ FORMULARIOS
+ ========================================= */
+.form-row input[type=text], .form-row input[type=email], .form-row input[type=password],
+.form-row input[type=number], .form-row textarea, .form-row select {
+  border-radius: 8px !important;
+  border-color: var(--border-color) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+  outline: none;
+}
+
+fieldset.module {
+  border-radius: 14px !important;
+}
+
+/* =========================================
+ LOGIN
+ ========================================= */
+.login #header {
+  justify-content: center;
+}
+.login #container {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(11, 30, 61, 0.18);
+  max-width: 420px;
+}
+.login .form-row label {
+  font-weight: 600;
+}
+.login .submit-row input {
+  width: 100%;
+}
+
+/* =========================================
+ VARIOS
+ ========================================= */
+a:link, a:visited {
+  transition: color 0.2s ease;
+}
+
+.calendar caption, .calendarbox h2 {
+  background: #0b1e3d !important;
+}
+
+.selector-chosen h2 {
+  background: #0891b2 !important;
+}
+
+.paginator a:link, .paginator a:visited {
+  border-radius: 6px;
+}
